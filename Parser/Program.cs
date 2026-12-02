@@ -95,8 +95,17 @@ namespace Parser
                     imrSrc = "https://pgsha.ru"+imrSrc;
 
                     DateTime nDate = DateTime.ParseExact(date, "d MMMM yyyy 'года'", new CultureInfo("RU-ru"));
-                    string parseString = ($"Название: {name}\nОписание: {desc}\nСсылка на новость: {src}\nДата: {nDate}\nСсылка на картинку: {imrSrc}");
-                    Console.WriteLine(parseString);
+                    //string parseString = ($"Название: {name}\nОписание: {desc}\nСсылка на новость: {src}\nДата: {nDate}\nСсылка на картинку: {imrSrc}");
+                    //Console.WriteLine(parseString);
+
+                    News nNew = new News() { 
+                        Name = name,    
+                        Description = desc,
+                        Src = src,
+                        Date = nDate,
+                        ImgSrc = imrSrc
+                    };
+                    News.Add(nNew);
                 }
 
             } catch (Exception ex)
